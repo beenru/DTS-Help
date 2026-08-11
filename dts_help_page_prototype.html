@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b5d3b">
+  <title>DTS Help Center | Document Tracking System</title>
+
+  <!-- Icons -->
+  <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+  <style>
+    :root {
+      --green: #0b5d3b;
+      --green-dark: #073c28;
+      --green-light: #e9f5ef;
+      --gold: #c9a227;
+      --gold-light: #f8f1d6;
+      --ink: #18332a;
+      --muted: #687a72;
+      --surface: #ffffff;
+      --bg: #f5f8f6;
+      --border: #e1e9e4;
+      --shadow: 0 12px 35px rgba(7, 60, 40, .08);
+      --radius: 20px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+                   "Segoe UI", sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.55;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      color: #fff;
+      background:
+        radial-gradient(circle at 90% 10%, rgba(201,162,39,.22), transparent 30%),
+        linear-gradient(135deg, var(--green-dark), var(--green));
+      padding: 28px 0 72px;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 360px;
+      height: 360px;
+      border: 1px solid rgba(255,255,255,.10);
+      border-radius: 50%;
+      right: -130px;
+      bottom: -220px;
+      box-shadow: 0 0 0 45px rgba(255,255,255,.025),
+                  0 0 0 90px rgba(255,255,255,.02);
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 56px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+    }
+
+    .brand-mark {
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+      color: var(--green);
+      background: #fff;
+      box-shadow: 0 5px 18px rgba(0,0,0,.12);
+    }
+
+    .brand small {
+      display: block;
+      font-size: .72rem;
+      opacity: .72;
+      font-weight: 500;
+      margin-top: 1px;
+    }
+
+    .hours {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: .86rem;
+      padding: 9px 13px;
+      border: 1px solid rgba(255,255,255,.16);
+      border-radius: 999px;
+      background: rgba(255,255,255,.08);
+    }
+
+    .hero-content {
+      max-width: 760px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: .8rem;
+      font-weight: 800;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: #f7df87;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: clamp(2.25rem, 7vw, 4.8rem);
+      line-height: 1.03;
+      letter-spacing: -.045em;
+      margin: 0 0 18px;
+    }
+
+    .hero p {
+      max-width: 650px;
+      margin: 0;
+      font-size: clamp(1rem, 2vw, 1.15rem);
+      color: rgba(255,255,255,.82);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 28px;
+    }
+
+    .btn {
+      min-height: 46px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 0 17px;
+      border-radius: 12px;
+      font-weight: 750;
+      transition: .2s ease;
+    }
+
+    .btn-primary {
+      color: var(--green-dark);
+      background: #fff;
+    }
+
+    .btn-secondary {
+      color: #fff;
+      border: 1px solid rgba(255,255,255,.2);
+      background: rgba(255,255,255,.08);
+    }
+
+    .btn:hover { transform: translateY(-2px); }
+
+    /* Main */
+    main { padding: 54px 0 72px; }
+
+    .section-heading {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .section-heading h2 {
+      margin: 0 0 7px;
+      font-size: clamp(1.65rem, 4vw, 2.35rem);
+      letter-spacing: -.03em;
+    }
+
+    .section-heading p {
+      margin: 0 auto;
+      color: var(--muted);
+      max-width: 600px;
+    }
+
+    /* Search/help */
+    .help-box {
+      max-width: 820px;
+      margin: 0 auto 48px;
+      padding: 30px;
+      border-radius: var(--radius);
+      background: var(--surface);
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+
+    .help-box h2 {
+      text-align: center;
+      margin: 0 0 20px;
+      font-size: clamp(1.55rem, 4vw, 2rem);
+    }
+
+    .search {
+      position: relative;
+    }
+
+    .search i {
+      position: absolute;
+      left: 17px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+    }
+
+    .search input {
+      width: 100%;
+      height: 54px;
+      padding: 0 18px 0 47px;
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      outline: none;
+      font: inherit;
+      background: #fbfdfc;
+    }
+
+    .search input:focus {
+      border-color: var(--green);
+      box-shadow: 0 0 0 3px rgba(11,93,59,.1);
+    }
+
+    .quick-links {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .quick-link {
+      padding: 15px;
+      text-align: center;
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      background: var(--green-light);
+      font-weight: 700;
+      font-size: .9rem;
+    }
+
+    .quick-link i {
+      display: block;
+      margin-bottom: 7px;
+      font-size: 1.15rem;
+      color: var(--green);
+    }
+
+    /* Contact bar */
+    .contact-bar {
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+      overflow: hidden;
+      margin-bottom: 58px;
+      border-radius: var(--radius);
+      background: var(--green);
+      color: #fff;
+      box-shadow: var(--shadow);
+    }
+
+    .contact-item {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      padding: 25px;
+    }
+
+    .contact-item + .contact-item {
+      border-left: 1px solid rgba(255,255,255,.14);
+    }
+
+    .contact-icon {
+      flex: 0 0 46px;
+      width: 46px;
+      height: 46px;
+      display: grid;
+      place-items: center;
+      border-radius: 13px;
+      color: var(--green-dark);
+      background: #fff;
+      font-size: 1.1rem;
+    }
+
+    .contact-item small {
+      display: block;
+      margin-bottom: 3px;
+      opacity: .7;
+      font-size: .73rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+    }
+
+    .contact-item a {
+      font-weight: 700;
+      overflow-wrap: anywhere;
+    }
+
+    /* Directory */
+    .directory {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .person {
+      display: flex;
+      flex-direction: column;
+      padding: 22px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      box-shadow: 0 6px 22px rgba(7,60,40,.045);
+      transition: .2s ease;
+    }
+
+    .person:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow);
+    }
+
+    .person-top {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      margin-bottom: 17px;
+    }
+
+    .avatar {
+      width: 58px;
+      height: 58px;
+      display: grid;
+      place-items: center;
+      flex: 0 0 58px;
+      border-radius: 17px;
+      color: var(--green);
+      background: var(--green-light);
+      font-size: 1.25rem;
+      font-weight: 850;
+    }
+
+    .person h3 {
+      margin: 0 0 2px;
+      font-size: 1.05rem;
+    }
+
+    .role {
+      margin: 0;
+      color: var(--muted);
+      font-size: .82rem;
+    }
+
+
+    .contact-actions {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 9px;
+      margin-top: 2px;
+    }
+
+    .contact-action {
+      height: 46px;
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      font-size: 1.05rem;
+      transition: .2s ease;
+    }
+
+    /* Distinct colors: SMS / Call / Email */
+    .contact-action:nth-child(1) {
+      color: #087f5b;
+      background: #e6f7f0;
+      border-color: #c8ecdf;
+    }
+
+    .contact-action:nth-child(2) {
+      color: #1769aa;
+      background: #e8f2fb;
+      border-color: #c9e0f4;
+    }
+
+    .contact-action:nth-child(3) {
+      color: #b35a00;
+      background: #fff1df;
+      border-color: #f4d7b0;
+    }
+
+    .contact-action:nth-child(1):hover {
+      color: #fff;
+      background: #087f5b;
+      border-color: #087f5b;
+      transform: translateY(-2px);
+    }
+
+    .contact-action:nth-child(2):hover {
+      color: #fff;
+      background: #1769aa;
+      border-color: #1769aa;
+      transform: translateY(-2px);
+    }
+
+    .contact-action:nth-child(3):hover {
+      color: #fff;
+      background: #b35a00;
+      border-color: #b35a00;
+      transform: translateY(-2px);
+    }
+
+    .socials {
+      display: flex;
+      gap: 8px;
+      margin-top: 17px;
+      padding-top: 15px;
+      border-top: 1px solid var(--border);
+    }
+
+    .socials a {
+      width: 36px;
+      height: 36px;
+      display: grid;
+      place-items: center;
+      border-radius: 10px;
+      color: var(--green);
+      border: 1px solid var(--border);
+      background: #fff;
+      font-size: .95rem;
+      transition: .2s ease;
+    }
+
+    .socials a:hover {
+      color: #fff;
+      background: var(--green);
+      border-color: var(--green);
+      transform: translateY(-2px);
+    }
+
+    .muted-socials {
+      opacity: 1;
+    }
+
+    /* FAQ */
+
+    .faq {
+      max-width: 820px;
+      margin: 58px auto 0;
+    }
+
+    .faq-item {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: #fff;
+      margin-bottom: 9px;
+      overflow: hidden;
+    }
+
+    .faq-question {
+      width: 100%;
+      border: 0;
+      background: transparent;
+      padding: 17px 19px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      text-align: left;
+      cursor: pointer;
+      font: inherit;
+      font-weight: 750;
+      color: var(--ink);
+    }
+
+    .faq-answer {
+      display: none;
+      padding: 0 19px 18px;
+      color: var(--muted);
+      font-size: .92rem;
+    }
+
+    .faq-item.open .faq-answer { display: block; }
+    .faq-item.open .faq-question i { transform: rotate(180deg); }
+
+    .faq-question i { transition: .2s ease; }
+
+    footer {
+      padding: 27px 0;
+      border-top: 1px solid var(--border);
+      background: #fff;
+      color: var(--muted);
+      font-size: .8rem;
+      text-align: center;
+    }
+
+    @media (max-width: 820px) {
+      .topbar { align-items: flex-start; }
+      .hours span { display: none; }
+      .hours { width: 40px; height: 40px; padding: 0; justify-content: center; }
+
+      .contact-bar,
+      .directory { grid-template-columns: 1fr; }
+
+      .contact-item + .contact-item {
+        border-left: 0;
+        border-top: 1px solid rgba(255,255,255,.14);
+      }
+    }
+
+    @media (max-width: 560px) {
+      .container { width: min(100% - 24px, 1120px); }
+
+      .hero { padding-bottom: 52px; }
+      .topbar { margin-bottom: 45px; }
+      .brand { font-size: .9rem; }
+      .brand-mark { width: 40px; height: 40px; }
+
+      main { padding-top: 36px; }
+
+      .help-box { padding: 21px 15px; }
+      .quick-links { grid-template-columns: 1fr; }
+
+      .hero-actions .btn { width: 100%; }
+
+      .contact-item { padding: 20px; }
+
+      .person { padding: 19px; }
+
+      .faq { margin-top: 42px; }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="hero">
+    <div class="container">
+      <nav class="topbar" aria-label="Main navigation">
+        <a class="brand" href="#">
+          <span class="brand-mark"><i class="fa-solid fa-file-circle-check"></i></span>
+          <span>
+            Document Tracking System
+            <small>Help & Support Center</small>
+          </span>
+        </a>
+
+        <div class="hours" title="Office Hours">
+          <i class="fa-regular fa-clock"></i>
+          <span>8:00 AM – 5:00 PM · Mon–Fri</span>
+        </div>
+      </nav>
+
+      <div class="hero-content">
+        <div class="eyebrow">
+          <i class="fa-solid fa-headset"></i>
+          DTS Support
+        </div>
+        <h1>We're here to help.</h1>
+        <p>
+          Get assistance with document tracking, account access, system issues,
+          and other DTS concerns.
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#directory">
+            <i class="fa-solid fa-users"></i> Contact IT Support
+          </a>
+          <a class="btn btn-secondary" href="#faq">
+            <i class="fa-regular fa-circle-question"></i> FAQs
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+
+      <section class="contact-bar" aria-label="General contact information">
+        <div class="contact-item">
+          <div class="contact-icon"><i class="fa-solid fa-location-dot"></i></div>
+          <div>
+            <small>Office Address</small>
+            <div>Provincial Government Complex, Dumaguete City, Negros Oriental</div>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <div class="contact-icon"><i class="fa-solid fa-envelope"></i></div>
+          <div>
+            <small>General Email</small>
+            <a href="mailto:itsupport@example.gov.ph">itsupport@example.gov.ph</a>
+          </div>
+        </div>
+      </section>
+
+      <section id="directory">
+        <div class="section-heading">
+          <h2>IT Support Directory</h2>
+          <p>Contact a member of the IT team for technical assistance with the DTS.</p>
+        </div>
+
+        <div class="directory" id="people">
+
+          <!-- Replace sample information and links with actual staff details. -->
+
+                    <article class="person" data-search="juan dela cruz system administrator dts technical support">
+            <div class="person-top">
+              <div class="avatar">JD</div>
+              <div>
+                <h3>Juan Dela Cruz</h3>
+                <p class="role">System Administrator</p>
+              </div>
+            </div>
+
+            <div class="contact-actions" aria-label="Contact Juan Dela Cruz">
+              <a class="contact-action" href="sms:+639171234567"
+                 aria-label="Send SMS to Juan Dela Cruz" title="SMS">
+                <i class="fa-solid fa-comment-sms"></i>
+              </a>
+              <a class="contact-action" href="tel:+639171234567"
+                 aria-label="Call Juan Dela Cruz" title="Call">
+                <i class="fa-solid fa-phone"></i>
+              </a>
+              <a class="contact-action" href="mailto:juan.delacruz@example.gov.ph"
+                 aria-label="Email Juan Dela Cruz" title="Email">
+                <i class="fa-solid fa-envelope"></i>
+              </a>
+            </div>
+
+            <div class="socials muted-socials" aria-label="Social profiles for Juan Dela Cruz">
+              <a href="https://www.facebook.com/" target="_blank" rel="noopener"
+                 aria-label="Juan Dela Cruz on Facebook" title="Facebook">
+                <i class="fa-brands fa-facebook-f"></i>
+              </a>
+              <a href="https://www.messenger.com/" target="_blank" rel="noopener"
+                 aria-label="Message Juan Dela Cruz on Messenger" title="Messenger">
+                <i class="fa-brands fa-facebook-messenger"></i>
+              </a>
+              <a href="viber://chat?number=%2B639171234567" aria-label="Viber Juan Dela Cruz" title="Viber">
+                <i class="fa-brands fa-viber"></i>
+              </a>
+              <a href="https://wa.me/639171234567" target="_blank" rel="noopener"
+                 aria-label="WhatsApp Juan Dela Cruz" title="WhatsApp">
+                <i class="fa-brands fa-whatsapp"></i>
+              </a>
+            </div>
+          </article>
+
+                    <article class="person" data-search="maria santos network administrator dts technical support">
+            <div class="person-top">
+              <div class="avatar">MS</div>
+              <div>
+                <h3>Maria Santos</h3>
+                <p class="role">Network Administrator</p>
+              </div>
+            </div>
+
+            <div class="contact-actions" aria-label="Contact Maria Santos">
+              <a class="contact-action" href="sms:+639181234568"
+                 aria-label="Send SMS to Maria Santos" title="SMS">
+                <i class="fa-solid fa-comment-sms"></i>
+              </a>
+              <a class="contact-action" href="tel:+639181234568"
+                 aria-label="Call Maria Santos" title="Call">
+                <i class="fa-solid fa-phone"></i>
+              </a>
+              <a class="contact-action" href="mailto:maria.santos@example.gov.ph"
+                 aria-label="Email Maria Santos" title="Email">
+                <i class="fa-solid fa-envelope"></i>
+              </a>
+            </div>
+
+            <div class="socials muted-socials" aria-label="Social profiles for Maria Santos">
+              <a href="https://www.facebook.com/" target="_blank" rel="noopener"
+                 aria-label="Maria Santos on Facebook" title="Facebook">
+                <i class="fa-brands fa-facebook-f"></i>
+              </a>
+              <a href="https://www.messenger.com/" target="_blank" rel="noopener"
+                 aria-label="Message Maria Santos on Messenger" title="Messenger">
+                <i class="fa-brands fa-facebook-messenger"></i>
+              </a>
+              <a href="viber://chat?number=%2B639181234568" aria-label="Viber Maria Santos" title="Viber">
+                <i class="fa-brands fa-viber"></i>
+              </a>
+              <a href="https://wa.me/639181234568" target="_blank" rel="noopener"
+                 aria-label="WhatsApp Maria Santos" title="WhatsApp">
+                <i class="fa-brands fa-whatsapp"></i>
+              </a>
+            </div>
+          </article>
+
+                    <article class="person" data-search="alex reyes application support dts technical support">
+            <div class="person-top">
+              <div class="avatar">AR</div>
+              <div>
+                <h3>Alex Reyes</h3>
+                <p class="role">Application Support</p>
+              </div>
+            </div>
+
+            <div class="contact-actions" aria-label="Contact Alex Reyes">
+              <a class="contact-action" href="sms:+639191234569"
+                 aria-label="Send SMS to Alex Reyes" title="SMS">
+                <i class="fa-solid fa-comment-sms"></i>
+              </a>
+              <a class="contact-action" href="tel:+639191234569"
+                 aria-label="Call Alex Reyes" title="Call">
+                <i class="fa-solid fa-phone"></i>
+              </a>
+              <a class="contact-action" href="mailto:alex.reyes@example.gov.ph"
+                 aria-label="Email Alex Reyes" title="Email">
+                <i class="fa-solid fa-envelope"></i>
+              </a>
+            </div>
+
+            <div class="socials muted-socials" aria-label="Social profiles for Alex Reyes">
+              <a href="https://www.facebook.com/" target="_blank" rel="noopener"
+                 aria-label="Alex Reyes on Facebook" title="Facebook">
+                <i class="fa-brands fa-facebook-f"></i>
+              </a>
+              <a href="https://www.messenger.com/" target="_blank" rel="noopener"
+                 aria-label="Message Alex Reyes on Messenger" title="Messenger">
+                <i class="fa-brands fa-facebook-messenger"></i>
+              </a>
+              <a href="viber://chat?number=%2B639191234569" aria-label="Viber Alex Reyes" title="Viber">
+                <i class="fa-brands fa-viber"></i>
+              </a>
+              <a href="https://wa.me/639191234569" target="_blank" rel="noopener"
+                 aria-label="WhatsApp Alex Reyes" title="WhatsApp">
+                <i class="fa-brands fa-whatsapp"></i>
+              </a>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <section class="faq" id="faq">
+        <div class="section-heading">
+          <h2>Frequently Asked Questions</h2>
+          <p>Quick answers to common DTS concerns.</p>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">
+            How do I log in to the DTS?
+            <i class="fa-solid fa-chevron-down"></i>
+          </button>
+          <div class="faq-answer">
+            Use the username and password assigned to your DTS account. If you
+            cannot access your account, contact IT Support.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">
+            What should I do if a document cannot be located?
+            <i class="fa-solid fa-chevron-down"></i>
+          </button>
+          <div class="faq-answer">
+            Verify the document reference number and search again. If the
+            document remains unavailable, provide the reference number and
+            relevant details to IT Support for checking.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">
+            Who should I contact for a technical problem?
+            <i class="fa-solid fa-chevron-down"></i>
+          </button>
+          <div class="faq-answer">
+            Contact any available IT Support member above. For urgent issues,
+            phone or SMS is recommended during office hours.
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      Document Tracking System · Help & Support Center
+      <br>
+      <span>Office hours: 8:00 AM–5:00 PM, Monday–Friday</span>
+    </div>
+  </footer>
+
+  <script>
+    // FAQ accordion
+    document.querySelectorAll(".faq-question").forEach(button => {
+      button.addEventListener("click", () => {
+        button.parentElement.classList.toggle("open");
+      });
+    });
+
+    // Help-topic search
+    const search = document.getElementById("helpSearch");
+    const people = [...document.querySelectorAll(".person")];
+
+    search.addEventListener("input", () => {
+      const term = search.value.trim().toLowerCase();
+
+      people.forEach(person => {
+        const matches = !term || person.dataset.search.includes(term);
+        person.style.display = matches ? "" : "none";
+      });
+    });
+  </script>
+</body>
+</html>
